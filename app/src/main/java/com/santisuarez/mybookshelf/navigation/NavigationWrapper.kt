@@ -5,6 +5,7 @@ import androidx.navigation3.runtime.entryProvider
 import androidx.navigation3.runtime.rememberNavBackStack
 import androidx.navigation3.ui.NavDisplay
 import com.santisuarez.mybookshelf.navigation.Routes.*
+import com.santisuarez.mybookshelf.screens.addedit.AddEditScreen
 import com.santisuarez.mybookshelf.screens.home.HomeScreen
 import com.santisuarez.mybookshelf.screens.login.LoginScreen
 
@@ -19,8 +20,16 @@ fun NavigationWrapper() {
             entry<Login> {
                 LoginScreen { backStack.add(Home(it)) }
             }
-            entry<Home> {
-                HomeScreen(it.name) { backStack.removeAt(backStack.lastIndex) }
+            entry<Home> { key ->
+                HomeScreen(
+                    name = key.name,
+                    onBack = { backStack.removeAt(backStack.lastIndex) },
+                    goToAddScreen = { backStack.add(AddEdit) },
+                    goToEditScreen = { backStack.add(AddEdit) }
+                )
+            }
+            entry<AddEdit> {
+                AddEditScreen()
             }
         }
     )

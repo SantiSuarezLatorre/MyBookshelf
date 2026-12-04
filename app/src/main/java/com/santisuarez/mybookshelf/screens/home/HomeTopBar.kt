@@ -22,7 +22,8 @@ import com.santisuarez.mybookshelf.ui.theme.Secondary
 fun HomeTopBar(
     scrollBehavior: TopAppBarScrollBehavior,
     user: String,
-    onBack: () -> NavKey
+    onBack: () -> NavKey,
+    goToEditScreen: () -> Unit
 ) {
     TopAppBar(
         title = {
@@ -37,7 +38,7 @@ fun HomeTopBar(
             }
         },
         actions = {
-            IconButton(onClick = { }) {
+            IconButton(onClick = { goToEditScreen() }) {
                 Icon(painter = painterResource(R.drawable.ic_edit),
                     contentDescription = "Editar un libro")
             }
