@@ -8,6 +8,7 @@ import com.santisuarez.mybookshelf.navigation.Routes.*
 import com.santisuarez.mybookshelf.screens.addedit.AddEditScreen
 import com.santisuarez.mybookshelf.screens.home.HomeScreen
 import com.santisuarez.mybookshelf.screens.login.LoginScreen
+import com.santisuarez.mybookshelf.screens.login.LoginViewModel
 
 @Composable
 fun NavigationWrapper() {
@@ -18,7 +19,7 @@ fun NavigationWrapper() {
         onBack = { backStack.removeAt(backStack.lastIndex) },
         entryProvider = entryProvider {
             entry<Login> {
-                LoginScreen { backStack.add(Home(it)) }
+                LoginScreen(LoginViewModel()) { backStack.add(Home(it)) }
             }
             entry<Home> { key ->
                 HomeScreen(

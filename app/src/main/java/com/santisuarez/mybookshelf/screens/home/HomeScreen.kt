@@ -12,7 +12,6 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.navigation3.runtime.NavKey
-import com.santisuarez.mybookshelf.model.Book
 import com.santisuarez.mybookshelf.model.getInitialBooks
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -45,20 +44,4 @@ fun HomeScreen(
     ) { innerPadding ->
         HomeContent(innerPadding, bookListFiltered)
     }
-}
-
-fun filterBookList(bookList: List<Book>, value: Int) =
-    when (value) {
-        1 -> bookList.filter {
-            it.fav
-        }
-        2 -> bookList.filter {
-            it.read
-        }
-        else -> bookList
-    }
-
-fun getNameCleared(oldName: String): String {
-    val listOfParts = oldName.split('@')
-    return listOfParts[0]
 }
