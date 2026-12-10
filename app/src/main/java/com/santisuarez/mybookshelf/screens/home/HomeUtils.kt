@@ -1,6 +1,6 @@
 package com.santisuarez.mybookshelf.screens.home
 
-import com.santisuarez.mybookshelf.model.Book
+import com.santisuarez.mybookshelf.domain.model.Book
 
 fun filterBookList(bookList: List<Book>, value: Int) =
     when (value) {

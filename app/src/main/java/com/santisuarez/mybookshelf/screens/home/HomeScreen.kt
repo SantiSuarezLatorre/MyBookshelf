@@ -12,7 +12,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.navigation3.runtime.NavKey
-import com.santisuarez.mybookshelf.model.getInitialBooks
+import com.santisuarez.mybookshelf.data.repository.LocalBooksRepository
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -24,7 +24,7 @@ fun HomeScreen(
 ) {
     val scrollBehavior = TopAppBarDefaults.enterAlwaysScrollBehavior(rememberTopAppBarState())
     val contentIndex = rememberSaveable { mutableStateOf(0) }
-    val bookList = rememberSaveable { mutableStateOf(getInitialBooks()) }
+    val bookList = rememberSaveable { mutableStateOf(LocalBooksRepository().getAllBooks()) }
     val bookListFiltered = filterBookList(bookList.value, contentIndex.value)
     Scaffold(
         modifier = Modifier

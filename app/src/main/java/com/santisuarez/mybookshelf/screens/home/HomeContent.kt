@@ -23,7 +23,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.santisuarez.mybookshelf.R
-import com.santisuarez.mybookshelf.model.Book
+import com.santisuarez.mybookshelf.domain.model.Book
 
 @Composable
 fun HomeContent(innerPadding: PaddingValues, books: List<Book>) {
