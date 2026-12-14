@@ -5,8 +5,10 @@ import androidx.navigation3.runtime.entryProvider
 import androidx.navigation3.runtime.rememberNavBackStack
 import androidx.navigation3.ui.NavDisplay
 import com.santisuarez.mybookshelf.data.repository.LocalBooksRepository
+import com.santisuarez.mybookshelf.domain.model.Book
 import com.santisuarez.mybookshelf.navigation.Routes.*
 import com.santisuarez.mybookshelf.screens.addedit.AddEditScreen
+import com.santisuarez.mybookshelf.screens.addedit.AddEditViewModel
 import com.santisuarez.mybookshelf.screens.home.HomeScreen
 import com.santisuarez.mybookshelf.screens.home.HomeViewModel
 import com.santisuarez.mybookshelf.screens.login.LoginScreen
@@ -27,13 +29,13 @@ fun NavigationWrapper() {
                 HomeScreen(
                     name = key.name,
                     onBack = { backStack.removeAt(backStack.lastIndex) },
-                    goToAddScreen = { backStack.add(AddEdit) },
-                    goToEditScreen = { backStack.add(AddEdit) },
+                    goToAddScreen = { backStack.add(AddEdit(Book())) },
+                    goToEditScreen = { backStack.add(AddEdit()) },
                     homeViewModel = HomeViewModel(LocalBooksRepository())
                 )
             }
-            entry<AddEdit> {
-                AddEditScreen()
+            entry<AddEdit> { key ->
+                AddEditScreen(AddEditViewModel(key.book))
             }
         }
     )
