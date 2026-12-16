@@ -78,7 +78,7 @@ fun Body(doLogin: (String) -> Unit, loginViewModel: LoginViewModel) {
         UserName(userName) { loginViewModel.onLoginChange(it, password) }
         Password(password) { loginViewModel.onLoginChange(userName, it) }
         Row() {
-            RegisterButton()
+            RegisterButton(isLoginEnable) { loginViewModel.registerUser() }
             Spacer(modifier = Modifier.width(24.dp))
             LoginButton(userName, doLogin, isLoginEnable)
         }

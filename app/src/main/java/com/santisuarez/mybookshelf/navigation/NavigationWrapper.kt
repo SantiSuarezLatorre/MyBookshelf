@@ -4,6 +4,7 @@ import androidx.compose.runtime.Composable
 import androidx.navigation3.runtime.entryProvider
 import androidx.navigation3.runtime.rememberNavBackStack
 import androidx.navigation3.ui.NavDisplay
+import com.google.firebase.auth.FirebaseAuth
 import com.santisuarez.mybookshelf.data.repository.LocalBooksRepository
 import com.santisuarez.mybookshelf.domain.model.Book
 import com.santisuarez.mybookshelf.navigation.Routes.*
@@ -23,7 +24,7 @@ fun NavigationWrapper() {
         onBack = { backStack.removeAt(backStack.lastIndex) },
         entryProvider = entryProvider {
             entry<Login> {
-                LoginScreen(LoginViewModel()) { backStack.add(Home(it)) }
+                LoginScreen(LoginViewModel(FirebaseAuth.getInstance())) { backStack.add(Home(it)) }
             }
             entry<Home> { key ->
                 HomeScreen(

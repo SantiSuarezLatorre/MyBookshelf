@@ -66,9 +66,10 @@ fun Password(password: String, updatePassword: (String) -> Unit) {
 }
 
 @Composable
-fun RegisterButton() {
+fun RegisterButton(isLoginEnable: Boolean, onRegisterButtonClick: () -> Unit) {
     Button(modifier = Modifier.width(100.dp),
-        onClick = { }) {
+        onClick = { onRegisterButtonClick() },
+        enabled = isLoginEnable) {
         Text("Register")
     }
 }
