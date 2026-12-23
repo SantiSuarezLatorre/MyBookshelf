@@ -24,7 +24,8 @@ fun NavigationWrapper() {
         onBack = { backStack.removeAt(backStack.lastIndex) },
         entryProvider = entryProvider {
             entry<Login> {
-                LoginScreen(LoginViewModel(FirebaseAuth.getInstance())) { backStack.add(Home(it)) }
+                LoginScreen(LoginViewModel(auth = FirebaseAuth.getInstance(),
+                    navigateToHome = { userName -> backStack.add(Home(userName)) }))
             }
             entry<Home> { key ->
                 HomeScreen(

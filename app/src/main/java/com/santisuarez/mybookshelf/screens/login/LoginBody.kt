@@ -26,7 +26,7 @@ import androidx.compose.ui.unit.dp
 import com.santisuarez.mybookshelf.R
 
 @Composable
-fun UserName(userName: String, updateUserName: (String) -> Unit) {
+fun UserName(userName: String, isLoginError: Boolean, updateUserName: (String) -> Unit) {
     TextField(modifier = Modifier
         .fillMaxWidth()
         .padding(horizontal = 48.dp,
@@ -36,11 +36,12 @@ fun UserName(userName: String, updateUserName: (String) -> Unit) {
         singleLine = true,
         placeholder = { Text(text = "User name",
             color = Color.Gray,
-            fontStyle = FontStyle.Italic)})
+            fontStyle = FontStyle.Italic)},
+        isError = isLoginError)
 }
 
 @Composable
-fun Password(password: String, updatePassword: (String) -> Unit) {
+fun Password(password: String, isLoginError: Boolean, updatePassword: (String) -> Unit) {
     var passVisibility by rememberSaveable { mutableStateOf(false) }
     TextField(modifier = Modifier
         .fillMaxWidth()
@@ -61,7 +62,8 @@ fun Password(password: String, updatePassword: (String) -> Unit) {
                 modifier = Modifier.clickable { passVisibility = !passVisibility })
         },
         visualTransformation = if(passVisibility) VisualTransformation.None
-        else PasswordVisualTransformation()
+        else PasswordVisualTransformation(),
+        isError = isLoginError
     )
 }
 
@@ -75,9 +77,9 @@ fun RegisterButton(isLoginEnable: Boolean, onRegisterButtonClick: () -> Unit) {
 }
 
 @Composable
-fun LoginButton(userName: String, doLogin: (String) -> Unit, isLoginEnable: Boolean) {
+fun LoginButton(isLoginEnable: Boolean, doLogin: () -> Unit) {
     Button(modifier = Modifier.width(100.dp),
-        onClick = { doLogin(userName) },
+        onClick = { doLogin() },
         enabled = isLoginEnable) {
         Text("Login")
     }
